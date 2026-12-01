@@ -1,5 +1,5 @@
 // Offline support: the app opens without internet (issuing still needs internet to check numbers).
-const CACHE = 'sfm-2.1.1';
+const CACHE = 'sfm-2.2.0';
 const FILES = ["./","index.html","app.js","styles.css","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","fonts/CrimsonText-Italic.ttf","fonts/CrimsonText-Regular.ttf","fonts/CrimsonText-SemiBold.ttf","fonts/Inter-Bold.otf","fonts/Inter-Medium.otf","fonts/Inter-Regular.otf","fonts/Inter-SemiBold.otf"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
